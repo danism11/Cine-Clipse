@@ -6,14 +6,12 @@ import { EffectFade } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
 import Auditorium, { ViewSwitch } from './auditorium/Auditorium';
 import './auditorium/premiere.css';
 import { SeatControls } from './auditorium/SeatPicker';
 import Link from 'next/link';
 import Icon from '@/components/Icon';
 import { scenes, ReserveButton, MovieFacts } from './MovieParts';
-import FilmStrip from './FilmStrip';
 
 const wide = {
   ...scenes,
@@ -21,13 +19,12 @@ const wide = {
 };
 
 export default function Carousel({ movies }) {
-  const home = usePathname() === '/';
   const [ready, setReady] = useState(false);
   const [seat, setSeat] = useState(null);
   const [expanded, setExpanded] = useState(false);
   useEffect(() => {
-    if (!ready || !home) setExpanded(false);
-  }, [ready, home]);
+    if (!ready) setExpanded(false);
+  }, [ready]);
   useEffect(() => {
     if (!expanded) setSeat(null);
   }, [expanded]);
@@ -74,19 +71,15 @@ export default function Carousel({ movies }) {
   return (
     <section
       className={
-        home
-          ? 'spotlight premiere' +
-            (ready ? ' room-ready' : '') +
-            (expanded ? ' in-room' : '') +
-            (seat ? ' is-seated' : '')
-          : 'spotlight'
+        'spotlight premiere' +
+        (ready ? ' room-ready' : '') +
+        (expanded ? ' in-room' : '') +
+        (seat ? ' is-seated' : '')
       }
       aria-label="Películas destacadas"
       aria-roledescription="carrusel"
     >
-      {home && (
-        <Auditorium frames={frames} active={index} expanded={expanded} seat={seat} onReady={setReady} />
-      )}
+      <Auditorium frames={frames} active={index} expanded={expanded} seat={seat} onReady={setReady} />
       <Swiper
         onSwiper={(instance) => {
           slider.current = instance;
@@ -101,7 +94,7 @@ export default function Carousel({ movies }) {
       >
         {slides.map((movie, i) => (
           <SwiperSlide key={movie.movie_id}>
-            <div className="scene" inert={index !== i || (home && expanded)}>
+            <div className="scene" inert={index !== i || expanded}>
               <Image
                 className={movie.poster === 'Thunderbolts_.avif' ? 'still ensemble' : 'still'}
                 src={frames[i].src}
@@ -136,8 +129,8 @@ export default function Carousel({ movies }) {
           </SwiperSlide>
         ))}
       </Swiper>
-      {home && ready && expanded && seat && <div className="room-look" aria-hidden="true" />}
-      {(slides.length > 1 || (home && ready)) && (
+      {ready && expanded && seat && <div className="room-look" aria-hidden="true" />}
+      {(slides.length > 1 || ready) && (
         <div className={slides.length === 1 ? 'wrap slide-bar solo' : 'wrap slide-bar'}>
           <div className="pager">
             <b>{String(index + 1).padStart(2, '0')}</b>
@@ -162,24 +155,20 @@ export default function Carousel({ movies }) {
               <Icon name={paused ? 'play' : 'pause'} size={15} />
             </button>
           </div>
-          {home && ready && <ViewSwitch seated={!!seat} expanded={expanded} setExpanded={setExpanded} />}
-          {home && ready && expanded && <SeatControls seat={seat} setSeat={setSeat} />}
-          {home ? (
-            <div className="room-frames">
-              {frames.map((frame, i) => (
-                <button
-                  key={frame.id}
-                  aria-label={'Mostrar ' + frame.title}
-                  aria-current={index === i}
-                  onClick={() => selectSlide(i)}
-                >
-                  <Image src={frame.src} alt="" fill sizes="100px" />
-                </button>
-              ))}
-            </div>
-          ) : (
-            <FilmStrip frames={frames} active={index} onSelect={selectSlide} />
-          )}
+          {ready && <ViewSwitch seated={!!seat} expanded={expanded} setExpanded={setExpanded} />}
+          {ready && expanded && <SeatControls seat={seat} setSeat={setSeat} />}
+          <div className="room-frames">
+            {frames.map((frame, i) => (
+              <button
+                key={frame.id}
+                aria-label={'Mostrar ' + frame.title}
+                aria-current={index === i}
+                onClick={() => selectSlide(i)}
+              >
+                <Image src={frame.src} alt="" fill sizes="100px" />
+              </button>
+            ))}
+          </div>
           <div className="arrows">
             <button
               className="round"

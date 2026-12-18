@@ -16,7 +16,7 @@ const Payment = () => {
 
   useEffect(() => {
     if (!movieId || !roomId || !dateHour || !price || selectedSeats.length === 0) {
-      router.push('/movies');
+      router.push('/#cartelera', { scroll: false });
     }
   }, [movieId, roomId, dateHour, price, selectedSeats, router]);
 

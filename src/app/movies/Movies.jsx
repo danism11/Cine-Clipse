@@ -6,6 +6,7 @@ import Icon from '@/components/Icon';
 import { Score } from './MovieParts';
 import Carousel from './Carousel';
 import Link from 'next/link';
+import scrollToListing from '@/components/scrollToListing';
 import Filter from './Filter';
 
 // Solo la cartelera utiliza estas ediciones de los carteles.
@@ -17,6 +18,12 @@ const posters = {
 
 const Movies = ({ movies }) => {
   const [showFilters, setShowFilters] = useState(false);
+
+  useEffect(() => {
+    if (window.location.hash !== '#cartelera') return;
+    const frame = requestAnimationFrame(scrollToListing);
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const [filters, setFilters] = useState({
     genre: 'Todos',
@@ -76,7 +83,7 @@ const Movies = ({ movies }) => {
   return (
     <>
       <Carousel movies={movies} />
-      <section className="wrap listing" id="cartelera">
+      <section className="wrap listing" id="cartelera" tabIndex={-1}>
         <div className="bar">
           <h1 className="section-title">En cartelera</h1>
           <button

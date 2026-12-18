@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { useSession, signOut } from 'next-auth/react';
+import scrollToListing from './scrollToListing';
 import Brand from './Brand';
 import Icon from './Icon';
 
@@ -27,12 +28,22 @@ const Navbar = () => {
     else menu.current.close();
   }, [isOpen]);
 
+  const jumpToListing = (event) => {
+    if (pathname !== '/' || !document.getElementById('cartelera')) return;
+    event.preventDefault();
+    if (window.location.hash !== '#cartelera') {
+      window.history.pushState(null, '', '#cartelera');
+    }
+    // El menú debe devolver el foco antes de desplazar la página.
+    requestAnimationFrame(scrollToListing);
+  };
+
   const links = (
     <>
       <Link aria-current={pathname === '/' ? 'page' : undefined} href="/">
         Inicio
       </Link>
-      <Link aria-current={pathname.startsWith('/movies') ? 'page' : undefined} href="/movies#cartelera">
+      <Link aria-current={pathname.startsWith('/movies') ? 'page' : undefined} href="/#cartelera" scroll={false} onNavigate={jumpToListing}>
         Cartelera
       </Link>
       <Link aria-current={pathname === '/info/contact' ? 'page' : undefined} href="/info/contact">

@@ -149,9 +149,6 @@
 .slide-bar button {
   pointer-events: auto;
 }
-.slide-bar .film-strip {
-  pointer-events: auto;
-}
 .pager {
   gap: 5px;
   font-size: 13px;
@@ -389,73 +386,6 @@
   }
 }
 
-/* Selector de fotogramas. Mantiene las mismas zonas táctiles sin WebGL. */
-.film-strip {
-  --frame: clamp(110px, 12.5vw, 196px);
-  display: flex;
-  margin-left: auto;
-  margin-right: clamp(20px, 3vw, 64px);
-  position: relative;
-  align-items: center;
-  height: calc(var(--frame) * 0.94);
-  filter: drop-shadow(0 10px 12px #0009);
-}
-.film-strip button {
-  position: relative;
-  width: var(--frame);
-  height: 71%;
-  min-height: 44px;
-  border-block: clamp(7px, 0.84vw, 13px) solid #242220;
-  background: #242220;
-  padding: 0;
-}
-.film-strip button::before,
-.film-strip button::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 9%;
-  left: 0;
-  background: repeating-linear-gradient(90deg, transparent 0 3%, #0c0c0d 3% 9%, transparent 9% 12.5%);
-}
-.film-strip button::before {
-  bottom: 103%;
-}
-.film-strip button::after {
-  top: 103%;
-}
-.film-strip img {
-  object-fit: cover;
-  object-position: 65% 38%;
-  opacity: 0.64;
-  padding: 2px;
-  border: 2px solid transparent;
-}
-.film-strip [aria-current='true'] img,
-.film-strip button:hover img {
-  opacity: 1;
-  border-color: var(--gold);
-}
-.film-strip canvas {
-  pointer-events: none;
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  inset: 0;
-}
-.film-strip[data-rendered] button {
-  background: none;
-  border-color: transparent;
-}
-.film-strip[data-rendered] button::before,
-.film-strip[data-rendered] button::after,
-.film-strip[data-rendered] button img {
-  opacity: 0;
-}
-.film-strip button:focus-visible {
-  z-index: 1;
-  outline-offset: 3px;
-}
 @media (min-width: 761px) {
   .scene {
     padding-bottom: clamp(125px, 10.5vw, 166px);
@@ -463,14 +393,8 @@
   .slide-bar {
     bottom: 6px;
   }
-  .film-strip {
-    margin-top: -16px;
-  }
 }
 @media (min-width: 761px) and (max-width: 960px) {
-  .film-strip {
-    --frame: 12.5vw;
-  }
   .scene {
     padding-bottom: 144px;
   }
@@ -499,11 +423,6 @@
     justify-content: flex-start;
     gap: 6px;
   }
-  .film-strip {
-    order: -1;
-    --frame: min(calc((100vw - 2 * var(--gutter) - 153px) / 3), 124px);
-    margin: 0 auto 0 0;
-  }
   .pager > :not(.motion) {
     display: none;
   }
@@ -515,9 +434,6 @@
   }
 }
 @media (max-width: 380px) {
-  .film-strip {
-    --frame: calc((100vw - 180px) / 3);
-  }
   .slide-bar {
     gap: 3px;
   }

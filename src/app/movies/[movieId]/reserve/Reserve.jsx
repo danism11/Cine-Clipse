@@ -124,7 +124,7 @@ const Reserve = () => {
           {!schedules.length && (
             <div className="no-sessions">
               <p role="status">No hay sesiones disponibles para esta película.</p>
-              <Link className="btn glass" href="/movies#cartelera">Volver a la cartelera</Link>
+              <Link className="btn glass" href="/#cartelera" scroll={false}>Volver a la cartelera</Link>
             </div>
           )}
           <div className="sessions">

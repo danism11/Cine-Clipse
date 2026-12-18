@@ -110,7 +110,12 @@ async function run(local) {
   const image=await request("/_next/image?url=%2Fimages%2Forigen-scene.webp&w=640&q=75");
   assert.ok(image.headers.get("content-type")?.startsWith("image/"));
   console.log("Inicio, cabeceras e imagen optimizada");
-  for (const path of ["/movies","/movies/1","/login","/register","/info/contact","/info/privacy-policy","/info/terms-and-conditions"]) {
+  assert.ok(home.text.includes('href="/#cartelera"') && home.text.includes('id="cartelera"'));
+  const legacy = await request("/movies");
+  // Next puede incluir la redirección en el HTML si ya empezó a enviar la página.
+  assert.ok(legacy.headers.get("location") === "/#cartelera" ||
+    legacy.text.includes("NEXT_REDIRECT;replace;/#cartelera;307;"));
+  for (const path of ["/movies/1","/login","/register","/info/contact","/info/privacy-policy","/info/terms-and-conditions"]) {
     assert.equal((await request(path)).status,200);
   }
   for(const path of ["/api/auth/providers","/api/auth/session","/api/auth/csrf"])
