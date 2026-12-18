@@ -1,4 +1,29 @@
-# Cine-Clipse
+# 🎬 Cine-Clipse
+
+**Una experiencia de cine online con una sala 3D interactiva.**
+
+[**🌐 Probar la demo online**](https://cine-clipse.vercel.app/)
+
+Cine-Clipse es un proyecto web de cine en el que puedes explorar la cartelera, descubrir películas, consultar sus detalles y reseñas, elegir horarios y asientos, y visualizar una sala de cine inmersiva en 3D. Su diseño se adapta tanto al ordenador como al móvil.
+
+> **Proyecto de demostración:** el proceso de pago es simulado; no se realizan cobros reales.
+
+## ✨ Funcionalidades
+
+- **Cartelera y fichas de películas:** información, sinopsis, tráileres y valoraciones.
+- **Sala de cine 3D:** experiencia inmersiva con diferentes perspectivas y visualización del asiento.
+- **Reserva de entradas:** elección de sesión y selección visual de butacas disponibles.
+- **Reseñas:** comentarios y calificaciones de películas.
+- **Diseño adaptable:** experiencia para escritorio y dispositivos móviles.
+- **Zona de administración:** gestión de contenido y horarios.
+
+## 🛠️ Tecnologías
+
+Next.js · React · Three.js · MySQL / MariaDB / PostgreSQL
+
+## 📦 Instalación local
+
+Las instrucciones siguientes son para quienes quieran descargar el código y ejecutarlo en su ordenador. **Para visitar la demo online no necesitas instalar nada.**
 
 Necesitas Node.js con npm y una base vacía en MySQL, MariaDB o PostgreSQL.
 
