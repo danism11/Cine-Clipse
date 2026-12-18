@@ -8,6 +8,40 @@ Cine-Clipse es un proyecto web de cine en el que puedes explorar la cartelera, d
 
 > **Proyecto de demostración:** el proceso de pago es simulado; no se realizan cobros reales.
 
+## 📸 Capturas de pantalla
+
+### Página principal
+
+Una portada cinematográfica con película destacada, acceso a las reservas y navegación por la cartelera.
+
+![Página principal de Cine-Clipse en escritorio](docs/images/portada-escritorio.webp)
+
+### Sala de cine inmersiva en 3D
+
+Explora la sala desde distintas perspectivas y visualiza la experiencia desde un asiento.
+
+![Vista de la sala de cine 3D](docs/images/sala-3d.webp)
+
+### Fichas y reseñas de películas
+
+Consulta la sinopsis, la información de cada película y el apartado de valoraciones y comentarios.
+
+![Ficha de película con sinopsis y reseñas](docs/images/detalle-pelicula.webp)
+
+### Selección de horarios y butacas
+
+Elige una sesión y selecciona tus asientos mediante un plano visual de la sala.
+
+![Pantalla de reserva y selección de butacas](docs/images/seleccion-butacas.webp)
+
+### Diseño adaptable a móviles
+
+La portada y la cartelera se adaptan también a pantallas pequeñas.
+
+<p align="center">
+  <img src="docs/images/portada-movil.webp" alt="Cine-Clipse en un teléfono móvil" width="300">
+</p>
+
 ## ✨ Funcionalidades
 
 - **Cartelera y fichas de películas:** información, sinopsis, tráileres y valoraciones.
