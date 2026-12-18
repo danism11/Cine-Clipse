@@ -1,0 +1,23 @@
+# Cine-Clipse
+
+Necesitas Node.js con npm y una base vacía en MySQL, MariaDB o PostgreSQL.
+
+1. Importa únicamente el archivo SQL de tu motor en una base vacía. Incluye las tablas y el catálogo.
+2. Copia [.env.example](.env.example) a `.env.local`. Completa la conexión y usa un `NEXTAUTH_SECRET` aleatorio y privado. Conserva los nombres `MYSQL_*` para los tres motores.
+3. Ejecuta `npm run dev` y abre [localhost:3000](http://localhost:3000). En una copia nueva se instalan las dependencias automáticamente.
+
+| Motor | Archivo completo | Configuración local habitual |
+| --- | --- | --- |
+| MySQL | [mysql.sql](database/mysql.sql) | `MYSQL_PORT=3306` |
+| MariaDB | [mariadb.sql](database/mariadb.sql) | `MYSQL_PORT=3306` |
+| PostgreSQL | [postgresql.sql](database/postgresql.sql) | `DB_ENGINE=postgresql` y `MYSQL_PORT=5432` |
+
+## Administrador local opcional
+
+Ejecuta `npm run admin:local` en una terminal tras importar el SQL y completar `.env.local`. Introduce un correo nuevo y una contraseña propia de al menos 12 caracteres. Inicia sesión con ellos en [/login](http://localhost:3000/login). El comando solo crea cuentas nuevas en desarrollo local y no cambia los permisos de usuarios existentes.
+
+El catálogo no incluye cuentas ni reservas. Solo se ofrecen sesiones futuras. La última del catálogo es del 19 de diciembre de 2026. Puedes añadir horarios desde administración.
+
+Usa `localhost` o `127.0.0.1` para desarrollo en tu equipo. Ambos conectan a `127.0.0.1` sin cifrar. Usa credenciales exclusivas para esa base. Los servidores remotos y producción requieren TLS y un nombre DNS verificable. No subas `.env.local` a Git.
+
+Si ya tenías dependencias instaladas de una versión anterior, actualízalas con `npm ci`. Para comprobar la conexión local puedes ejecutar `npm run db:check -- --dev`.
