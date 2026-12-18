@@ -1,0 +1,45 @@
+{
+  "name": "cine-clipse",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "db:check": "node --env-file=.env.local scripts/db-check.mjs",
+    "predev": "node scripts/prepare-dev.mjs",
+    "preadmin:local": "node scripts/prepare-dev.mjs",
+    "admin:local": "node --env-file=.env.local scripts/admin-local.mjs",
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test:http": "node tests/http.cjs",
+    "test": "node --test tests/security.test.mjs"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "date-fns": "^4.1.0",
+    "mysql2": "3.27.0",
+    "next": "15.5.31",
+    "next-auth": "4.24.15",
+    "pdfmake": "^0.2.20",
+    "pg": "8.23.1",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "sharp": "0.35.6",
+    "sweetalert2": "^11.6.13",
+    "swiper": "12.2.0",
+    "three": "0.187.0",
+    "zustand": "^5.0.5"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "4.1.18",
+    "eslint": "9.39.5",
+    "eslint-config-next": "15.5.31",
+    "tailwindcss": "4.1.18"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.35"
+    }
+  }
+}
