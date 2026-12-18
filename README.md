@@ -21,3 +21,9 @@ El catálogo no incluye cuentas ni reservas. Solo se ofrecen sesiones futuras. L
 Usa `localhost` o `127.0.0.1` para desarrollo en tu equipo. Ambos conectan a `127.0.0.1` sin cifrar. Usa credenciales exclusivas para esa base. Los servidores remotos y producción requieren TLS y un nombre DNS verificable. No subas `.env.local` a Git.
 
 Si ya tenías dependencias instaladas de una versión anterior, actualízalas con `npm ci`. Para comprobar la conexión local puedes ejecutar `npm run db:check -- --dev`.
+
+### MySQL o MariaDB con CA privada
+
+En Vercel, configura `MYSQL_SSL_CA` en las variables de **Production** del servidor. Pega el certificado público de la CA en formato PEM completo, con saltos de línea reales o escritos como `\n`. Nunca incluyas una clave privada ni uses el prefijo `NEXT_PUBLIC_`. Usa en `MYSQL_HOST` el nombre DNS cubierto por el certificado del servidor.
+
+La variable es opcional. Si está vacía, se usa la CA del perfil local cuando existe y, en su ausencia, la confianza de Node.js. Si contiene una CA inválida, la conexión se bloquea. PostgreSQL y el desarrollo en localhost conservan su configuración.

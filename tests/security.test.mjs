@@ -104,6 +104,29 @@ test("La CA se limita al host y una configuración dañada detiene la conexión"
   assert.throws(() => mysqlTls("localhost", home));
 });
 
+test("MYSQL_SSL_CA admite PEM multilínea y escapado sin relajar TLS ni ocultar errores", t => {
+  const home = mkdtempSync(join(tmpdir(), "cine-ca-"));
+  t.after(() => rmSync(home, { recursive: true, force: true }));
+  const host = "mysql.example.invalid";
+  const file = trustFile(host, home);
+  mkdirSync(dirname(file), { recursive: true });
+  const ca = rootCertificates.map(pem => new X509Certificate(pem)).find(cert =>
+    cert.ca && Date.parse(cert.validFrom) < Date.now() && Date.parse(cert.validTo) > Date.now()
+  ).toString();
+  writeFileSync(file, "perfil inválido");
+  for (const pem of [ca, ca.replaceAll("\n", "\\n"), ca.replaceAll("\n", "\\r\\n")]) {
+    assert.deepEqual(mysqlTls(host, home, pem), {
+      ca, rejectUnauthorized: true, verifyIdentity: true, minVersion: "TLSv1.2"
+    });
+  }
+  writeFileSync(file, ca);
+  assert.equal(mysqlTls(host, home, " ").ca, ca);
+  for (const value of ["inválido", ca + ca, ca + "datos extra"])
+    assert.throws(() => mysqlTls(host, home, value), /MYSQL_SSL_CA/);
+  assert.throws(() => mysqlTransport("127.0.0.1", "production", ca));
+  assert.equal(mysqlTransport("localhost", "development", "inválido").ssl, false);
+});
+
 const db = new DatabaseSync(":memory:");
 const start = new Date("2099-01-01T10:00:00Z");
 db.function("NOW", () => new Date().toISOString());

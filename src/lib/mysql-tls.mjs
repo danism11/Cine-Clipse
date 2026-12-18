@@ -22,18 +22,27 @@ function validateCA(pem) {
   return cert.toString();
 }
 
-export function mysqlTransport(host, mode) {
+export function mysqlTransport(host, mode, configuredCA) {
   if (mode === "development" && (host === "localhost" || host === "127.0.0.1")) {
     // Fijar el destino a loopback evita depender de cómo se resuelva localhost.
     // caching_sha2_password solicita la clave RSA en el primer acceso sin TLS.
     return { host: "127.0.0.1", ssl: false, allowPublicKeyRetrieval: true };
   }
-  return { host, ssl: mysqlTls(host) };
+  return { host, ssl: mysqlTls(host, undefined, configuredCA) };
 }
 
-export function mysqlTls(host, home) {
+export function mysqlTls(host, home, configuredCA) {
   const options = { rejectUnauthorized: true, verifyIdentity: true, minVersion: "TLSv1.2" };
   const file = trustFile(host, home);
+  if (configuredCA?.trim()) {
+    // Los paneles de despliegue pueden conservar los saltos de línea como texto.
+    const pem = configuredCA.trim().replace(/\\r\\n|\\n/g, "\n");
+    try {
+      return { ...options, ca: validateCA(pem) };
+    } catch {
+      throw new Error("MYSQL_SSL_CA debe contener un único certificado CA válido en formato PEM");
+    }
+  }
   let pem;
   try {
     pem = readFileSync(file, "utf8");
